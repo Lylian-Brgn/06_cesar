@@ -10,6 +10,7 @@
 
 const int decalage_minimum = 0;
 const int decalage_maximum = 25;
+const int taille_alphabet = 26;
 
 ///
 /// @param lst_fichier_entree fichier sources
@@ -36,25 +37,41 @@ int chiffrement_fichier(std::string fichier_entree,std::string fichier_sortie,in
         fichier_e.open(fichier_entree);
 
         if (!fichier_e) {
-            throw std::runtime_error("Impossible d'ouvrir le fichier " + fichier_e);
+            throw std::runtime_error("Impossible d'ouvrir le fichier ");
         }
 
         std::ofstream fichier_s;
 
-        fichier_s.open(fichier_sortie, ios::app);
+        // on met pas std::ios::app parce que on veut écraser l'ancien message pour avoir juste le texte du message actuel
+        fichier_s.open(fichier_sortie);
 
         if (!fichier_s) {
-            throw std::runtime_error("Impossible d'ouvrir le fichier " + fichier_e);
+            throw std::runtime_error("Impossible d'ouvrir le fichier ");
         }
 
-        while (fichier_e) {
-            std::string ligne_actuel;
-            std::getline(fichier_e, ligne_actuel);
+        std::string ligne_actuel;
+        while (std::getline(fichier_e, ligne_actuel)) {
 
             std::string ligne_chiffre;
+            char nouveau_char = ' ';
+
             for (char c: ligne_actuel) {
                 if (c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z') {
-                    ligne_chiffre += char(c + decalage);
+
+                    nouveau_char = char(c + decalage);
+                    if (nouveau_char > 'z' && c >= 'a' && c <= 'z')
+                    {
+                        nouveau_char -= taille_alphabet;
+                    }
+                    else if (nouveau_char > 'Z' && c >= 'A' && c <= 'Z')
+                    {
+                        nouveau_char -= taille_alphabet;
+                    }
+                    ligne_chiffre += nouveau_char;
+                }
+                else
+                {
+                    ligne_chiffre += c;
                 }
             }
 
