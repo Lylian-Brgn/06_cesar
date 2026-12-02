@@ -4,32 +4,42 @@
 
 #include "fonction_cesar.h"
 
-#include <bits/error_constants.h>
+#include <fstream>
 
 
-void chiffrement_fichier(std::vector<std::string> lst_fichier_entree,std::vector<std::string> lst_fichier_sortie,int decalage)
-{
 
-    // Pas demandé dans la consigne mais si j'ai bien compris on indique le fichier de base et ou il va donc il y a une erreur si pas tous les fichier ont
-    // une sortie ou inversement
-    if (lst_fichier_entree.size() != lst_fichier_sortie.size())
-    {
-        throw std::errc::invalid_argument;
+
+
+void dechiffrement_fichier(std::string fichier_entree, std::string fichier_sortie,int decalage) {
+    std::ifstream file_in(fichier_entree);
+    std::ofstream file_out(fichier_sortie);
+
+    if (decalage < 0 || decalage > 25) {
+        throw std::invalid_argument("Invalid argument : Clé doit être dans [0 .. 25]");
     }
 
-    if (decalage < 0 || decalage > 25)
-    {
-        
+    if (!file_in.is_open()) {
+        throw std::runtime_error(" Runtime error : Échec lors de l'ouverture du fichier d'entrée");
     }
 
-    for (std::string fichier : lst_fichier_entree)
-    {
-
+    if (!file_out.is_open()) {
+        throw std::runtime_error("Runtime error : Échec lors de l'ouverture du fichier de sortie");
     }
-}
 
 
-void dechiffrement_fichier(std::vector<std::string> lst_fichier_entree,std::vector<std::string> lst_fichier_sortie,int decalage)
-{
+    std::string line;
+    std::string line_dechiffree;
 
+    while (std::getline(file_in, line)) {
+        for (char c : line) {
+            if (std::isalpha(c)) {
+                line_dechiffree += c - decalage;
+            } else {
+                line_dechiffree += c;
+            }
+        }
+
+        file_out << line_dechiffree << std::endl;
+        line_dechiffree.clear();
+    }
 }
