@@ -33,7 +33,12 @@ void dechiffrement_fichier(std::string fichier_entree, std::string fichier_sorti
     while (std::getline(file_in, line)) {
         for (char c : line) {
             if (std::isalpha(c)) {
-                line_dechiffree += c - decalage;
+                if (c - decalage < 97) {
+                    int carry = 97 + decalage - c;
+                    line_dechiffree += 122 - carry;
+                } else {
+                    line_dechiffree += c - decalage;
+                }
             } else {
                 line_dechiffree += c;
             }
