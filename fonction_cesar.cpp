@@ -55,7 +55,7 @@ int chiffrement_fichier(std::string fichier_entree,std::string fichier_sortie,in
             std::string ligne_chiffre;
             char nouveau_char = ' ';
 
-            for (char c: ligne_actuel) {
+            for (signed char c: ligne_actuel) {
                 if (c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z') {
 
                     nouveau_char = char(c + decalage);
@@ -66,6 +66,12 @@ int chiffrement_fichier(std::string fichier_entree,std::string fichier_sortie,in
                     else if (nouveau_char > 'Z' && c >= 'A' && c <= 'Z')
                     {
                         nouveau_char -= taille_alphabet;
+                    }
+                    // si le char est négatif ça veut dire qu'il y a eu un déppasement du à la position de a et z qui est presque à la fin
+                    // des chars
+                    else if (nouveau_char < 0)
+                    {
+                        nouveau_char = c + (decalage - taille_alphabet);
                     }
                     ligne_chiffre += nouveau_char;
                 }
