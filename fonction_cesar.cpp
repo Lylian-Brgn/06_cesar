@@ -12,7 +12,7 @@ const int decalage_minimum = 0;
 const int decalage_maximum = 25;
 const int taille_alphabet = 26;
 
-///
+/// Créée par Lylian
 /// @param lst_fichier_entree fichier sources
 /// @param lst_fichier_sortie fichier destination
 /// @param decalage valeur de décalage pour le code de césar
@@ -95,6 +95,10 @@ int chiffrement_fichier(std::string fichier_entree,std::string fichier_sortie,in
     return 0;
 }
 
+/// Créée par Danylo
+/// @param fichier_entree
+/// @param fichier_sortie
+/// @param decalage
 void dechiffrement_fichier(std::string fichier_entree, std::string fichier_sortie,int decalage) {
     std::ifstream file_in(fichier_entree);
     std::ofstream file_out(fichier_sortie);
