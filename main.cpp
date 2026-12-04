@@ -13,12 +13,12 @@ int main()
         return 0;
     }
 
-    try {
-        chiffrement_fichier(fichier_debut, fichier_chiffre, cle);
-        std::cout << "Texte chiffré enregistré dans chiffre.txt." << std::endl;
-    } catch (const std::exception& e) {
-        std::cerr << e.what() << '\n';
-    }
+    // try {
+    //     chiffrement_fichier(fichier_debut, fichier_chiffre, cle);
+    //     std::cout << "Texte chiffré enregistré dans chiffre.txt." << std::endl;
+    // } catch (const std::exception& e) {
+    //     std::cerr << e.what() << '\n';
+    // }
 
     try {
         dechiffrement_fichier(fichier_chiffre, fichier_dechiffre, cle);
